@@ -11,6 +11,7 @@
 <p align="center">
   <a href="#"><img src="https://img.shields.io/badge/Paper-coming%20soon-blue?logo=adobeacrobatreader&logoColor=white" alt="Paper"></a>
   <a href="#"><img src="https://img.shields.io/badge/Dataset-Hugging%20Face-yellow?logo=huggingface&logoColor=white" alt="Dataset"></a>
+  <a href="https://polyu-vclab.github.io/AIE-Bench/#leaderboard"><img src="https://img.shields.io/badge/Leaderboard-Website-a02f42?logo=githubpages&logoColor=white" alt="Leaderboard"></a>
 </p>
 
 ## 📑 Table of Contents
@@ -29,6 +30,7 @@
 - [📊 4. Evaluation](#evaluation)
   - [📈 Metrics](#metrics)
 - [🙏 Acknowledgements](#acknowledgements)
+- [📄 License](#license)
 - [✍️ Citation](#citation)
 
 <a id="overview"></a>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIE-Bench: A Difficulty-Graded Benchmark for Agentic Image Editing</title>
+  <meta name="description" content="AIE-Bench is a difficulty-graded benchmark for agentic image editing: 1,000 editing samples across 31 edit types, organized by reasoning difficulty and execution difficulty, with a leaderboard of 27 evaluated methods.">
+  <meta property="og:title" content="AIE-Bench: A Difficulty-Graded Benchmark for Agentic Image Editing">
+  <meta property="og:description" content="1,000 editing samples across 31 edit types, organized by reasoning difficulty and execution difficulty, with a leaderboard of 27 evaluated methods.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview" data-i18n="skip">Skip to content</a>
+  <header class="site-mast">
+    <div class="mast-inner">
+      <a class="mast-brands" href="#top" aria-label="AIE-Bench">
+        <span class="mast-brand-name">AIE-Bench</span>
+      </a>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="section-menu" aria-label="Open navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav id="section-menu" class="mast-nav" aria-label="Sections">
+        <a href="#overview" data-section="overview" data-i18n="nav.overview">Overview</a>
+        <a href="#leaderboard" data-section="leaderboard" data-i18n="nav.leaderboard">Leaderboard</a>
+      </nav>
+      <div class="mast-languages" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span>
+        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <header class="cover" id="top">
+      <div class="cover-core">
+        <h1 data-i18n="title"><span class="cover-name">AIE-Bench</span><span class="sr-only">: </span><span class="cover-subtitle">A Difficulty-Graded Benchmark for <span class="cover-subject">Agentic Image Editing</span></span></h1>
+        <div class="authors" aria-label="Authors">
+          <span>Yuhui Wu<sup>1,2</sup></span>
+          <span>Shuaizheng Liu<sup>1,2</sup></span>
+          <span>Chenxi Xie<sup>1,2</sup></span>
+          <span>Xiangtao Kong<sup>1,2</sup></span>
+          <span>Qiaosi Yi<sup>1,2</sup></span>
+          <span>Lei Zhang<sup>1,2</sup></span>
+        </div>
+        <div class="affiliation-names" aria-label="Affiliations">
+          <span><sup>1</sup> <span data-i18n="affiliation.polyu">The Hong Kong Polytechnic University</span></span>
+          <span><sup>2</sup> <span data-i18n="affiliation.oppo">OPPO Research Institute</span></span>
+        </div>
+        <p class="cover-tagline" data-i18n="coverTagline">Benchmarking agentic image editing along reasoning and execution difficulty!</p>
+        <div class="resource-links">
+          <!-- Add the arXiv link here once the paper is released:
+               <a id="paper-link" class="resource primary" href="https://arxiv.org/abs/…"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h5"/></svg><span data-i18n="paper">Paper</span></a> -->
+          <a class="resource" href="https://github.com/PolyU-VCLab/AIE-Bench" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 2.89-.39c.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span data-i18n="github">GitHub</span></a>
+          <a class="resource" href="https://github.com/PolyU-VCLab/AIE-Bench#data" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13"/><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></svg><span data-i18n="data">Data</span></a>
+          <a class="resource" href="#leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span data-i18n="nav.leaderboard">Leaderboard</span></a>
+        </div>
+        <p class="cover-update">
+          <span><a class="cover-update-label" href="#leaderboard" data-i18n="cover.updatedLabel">Last updated:</a> <time datetime="2026-12-29" data-i18n="cover.updated">December 29, 2026</time></span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="cover.updatedNotice">27 evaluated methods on the leaderboard.</span>
+        </p>
+      </div>
+    </header>
+
+    <section id="overview" class="page-section" tabindex="-1" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <h2 id="overview-title" data-i18n="overview.title">Overview</h2>
+        <span class="section-note" data-i18n="overview.note">One benchmark, two difficulty dimensions</span>
+      </div>
+      <p class="section-intro" data-i18n="overview.intro">Agentic image editing (AIE) systems have emerged as a strong alternative to single-turn editing models, yet existing benchmarks only report scores over a flat task taxonomy and do not probe the intrinsic behaviors of AIE systems. <strong>AIE-Bench</strong> fills this gap with 1,000 editing samples across 31 edit types, organized along two dimensions that are central to AIE: <strong>reasoning difficulty</strong> (how direct the intent is and how much inference the instruction requires) and <strong>execution difficulty</strong> (scene complexity, number of sub-tasks, and extent of required modifications). The two dimensions yield four difficulty groups: both-easy, reasoning-hard, execution-hard, and both-hard. Each sample is specified by content-specific atomic rubrics that guide MLLM judgment, giving robust evaluation on hard samples. We further present <strong>AIE-Router</strong>, a routing-based AIE system that adaptively allocates effort across editing tasks. Across 20 evaluated image editing methods, agentic methods deliver conspicuous gains on reasoning-intensive cases while modest gains on execution-hard ones, and AIE-Router shows strong editing capability with better efficiency.</p>
+      <figure class="figure-feature" id="figure-overview">
+        <button class="figure-button" type="button" data-enlarge="teaser" data-i18n-title="overview.enlarge" aria-label="Enlarge figure" title="Enlarge figure">
+          <img src="assets/teaser.png" width="2300" height="1186" alt="Overview of AIE-Bench: sample edits grouped by reasoning difficulty and execution difficulty, with a ranking of evaluated methods by overall editing success rate." data-i18n-alt="overview.teaserAlt" loading="eager" decoding="async">
+          <span class="expand-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        </button>
+        <figcaption><span class="figure-number" data-i18n="overview.figure">Figure 1.</span><span data-i18n="overview.caption">Overview of AIE-Bench and model performance on it. Samples are grouped by reasoning difficulty and execution difficulty; the bottom-right ranks all evaluated methods by their overall editing success rate (SR).</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="leaderboard" class="page-section" aria-labelledby="leaderboard-title">
+      <div class="section-heading">
+        <h2 id="leaderboard-title" data-i18n="leaderboard.title">Leaderboard</h2>
+        <div class="leaderboard-meta">
+          <span class="section-note" data-i18n="leaderboard.note">27 evaluated methods · 4 difficulty groups</span>
+          <p class="leaderboard-updated" data-i18n="leaderboard.updated">As of <time datetime="2026-12-29">December 29, 2026</time></p>
+        </div>
+      </div>
+      <p class="section-intro" data-i18n="leaderboard.intro">Every evaluated method on the four difficulty groups and overall. Click a column header to sort, filter or search to narrow the table, and click a bar in the index to jump to its row.</p>
+      <section id="leaderboard-index" class="leaderboard-index" aria-labelledby="index-title"></section>
+      <div id="leaderboard-block" class="leaderboard-block"></div>
+    </section>
+
+    <footer class="footer">
+      <a href="#top" class="footer-brand"><span>AIE-Bench</span></a>
+      <span data-i18n="footer">The Hong Kong Polytechnic University · OPPO Research Institute</span>
+      <a href="#top" class="icon-button" data-i18n-title="backTop" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </footer>
+  </main>
+
+  <dialog id="image-dialog" aria-labelledby="image-dialog-title">
+    <div class="dialog-toolbar">
+      <p id="image-dialog-title"></p>
+      <div class="dialog-actions">
+        <button class="icon-button" type="button" data-image-zoom aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11h5M11 8.5v5"/></svg></button>
+        <a class="icon-button" id="original-image" target="_blank" rel="noopener" aria-label="Open original image" title="Open original image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close image" title="Close image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="dialog-canvas"><img id="dialog-image" alt=""></div>
+  </dialog>
+  <noscript><p class="noscript">JavaScript is needed for the interactive leaderboard.</p></noscript>
+</body>
+</html>
